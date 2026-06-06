@@ -1,0 +1,13 @@
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+COMMENT    = _{ "#" ~ (!"\n" ~ ANY)* }
+
+def_kw    = @{ "def" ~ !ASCII_ALPHANUMERIC }
+extern_kw = @{ "extern" ~ !ASCII_ALPHANUMERIC }
+
+identifier = @{ ASCII_ALPHA ~ ASCII_ALPHANUMERIC* }
+number     = @{ ASCII_DIGIT+ ~ ("." ~ ASCII_DIGIT*)? | "." ~ ASCII_DIGIT+ }
+
+op = @{ "+" | "-" | "*" | "/" | "<" | ">" | "=" | "(" | ")" | "," | ";" }
+
+token   = _{ def_kw | extern_kw | identifier | number | op }
+program = _{ SOI ~ token* ~ EOI }
